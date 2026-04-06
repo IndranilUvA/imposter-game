@@ -1,1 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impostor Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+    }
 
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    input {
+      padding: 10px;
+      width: 90%;
+      max-width: 400px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 8px;
+      border: none;
+      background: #22c55e;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .player {
+      margin: 10px 0;
+    }
+
+    .hidden-word {
+      display: none;
+      margin-top: 5px;
+      font-size: 18px;
+      color: #38bdf8;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      border-radius: 12px;
+      margin: 10px auto;
+      max-width: 400px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🎭 Impostor Game</h1>
+
+<p>Enter player names (comma separated)</p>
+
+<input id="players" placeholder="e.g. A,B,C,D,E,F,G" />
+
+<br>
+<button onclick="startGame()">Start Game</button>
+
+<div id="game"></div>
+
+<script>
+const wordPairs = [
+  ["Pizza", "Burger"],
+  ["Cat", "Dog"],
+  ["Sun", "Moon"],
+  ["Car", "Bike"],
+  ["Tea", "Coffee"],
+  ["Doctor", "Nurse"],
+  ["Beach", "Island"],
+  ["Laptop", "Tablet"],
+  ["Train", "Metro"],
+  ["King", "Queen"]
+];
+
+function startGame() {
+  const playersInput = document.getElementById("players").value;
+
+  if (!playersInput) {
+    alert("Please enter players!");
+    return;
+  }
+
+  const players = playersInput.split(",").map(p => p.trim());
+
+  const pair = wordPairs[Math.floor(Math.random() * wordPairs.length)];
+  const impostorIndex = Math.floor(Math.random() * players.length);
+
+  const gameDiv = document.getElementById("game");
+  gameDiv.innerHTML = "";
+
+  players.forEach((player, i) => {
+    const word = i === impostorIndex ? pair[1] : pair[0];
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <div class="player"><b>${player}</b></div>
+      <button onclick="reveal(this)">Show Word</button>
+      <div class="hidden-word">${word}</div>
+    `;
+
+    gameDiv.appendChild(card);
+  });
+}
+
+function reveal(button) {
+  const wordDiv = button.nextElementSibling;
+
+  if (wordDiv.style.display === "none" || wordDiv.style.display === "") {
+    wordDiv.style.display = "block";
+    button.innerText = "Hide Word";
+  } else {
+    wordDiv.style.display = "none";
+    button.innerText = "Show Word";
+  }
+}
+</script>
+
+</body>
+</html>
